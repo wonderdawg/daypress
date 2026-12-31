@@ -734,9 +734,7 @@ fn gif_lzw_decode(data: &[u8], min_code_size: u8, max_pixels: usize) -> Option<V
             return None;
         };
 
-        if let Some(prev) = prev_code
-            && (next_code as usize) < 4096
-        {
+        if let Some(prev) = prev_code.filter(|_| next_code < 4096) {
             prefix[next_code as usize] = prev;
             suffix[next_code as usize] = first_byte;
             next_code += 1;
