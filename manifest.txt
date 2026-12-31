@@ -1,0 +1,2 @@
+caps: net llm
+why: Fetch news and photos from publishers. Optionally ask Violet to label public stories.
